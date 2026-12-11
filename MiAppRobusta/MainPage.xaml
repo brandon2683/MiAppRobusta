@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiAppRobusta.MainPage"
+             Title="Mi App Robusta">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Border Grid.Row="0"
+                BackgroundColor="#B00020"
+                IsVisible="{Binding SinConexion}"
+                Padding="12">
+            <Label Text="⚠ Sin conexión a internet"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold"/>
+        </Border>
+
+        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="15">
+
+            <Button Text="Cargar datos"
+                    Command="{Binding CargarCommand}"
+                    IsEnabled="{Binding Cargando, Converter={StaticResource InvertirBool}}"/>
+
+            <ActivityIndicator IsRunning="{Binding Cargando}"
+                               IsVisible="{Binding Cargando}"
+                               HorizontalOptions="Center"/>
+
+            <VerticalStackLayout IsVisible="{Binding HayError}" Spacing="8">
+                <Label Text="{Binding MensajeError}"
+                       TextColor="#B00020"
+                       FontAttributes="Bold"/>
+                <Button Text="Reintentar"
+                        Command="{Binding CargarCommand}"
+                        BackgroundColor="#B00020"
+                        TextColor="White"/>
+            </VerticalStackLayout>
+
+            <Label Text="{Binding Resultado}" LineBreakMode="WordWrap"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
